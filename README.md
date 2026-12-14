@@ -37,7 +37,7 @@
 | jsPDF            | —         | Xuất PDF hóa đơn             |
 | xlsx-js-style    | —         | Xuất Excel báo cáo           |
 
-### Backend (`be-nestjs-didongviet`)
+### Backend (`be-express-didongviet`)
 | Công nghệ      | Phiên bản | Mục đích                     |
 | -------------- | --------- | ---------------------------- |
 | Node.js        | ≥ 18.x    | Runtime JavaScript           |
@@ -67,7 +67,7 @@ Website_DidongViet/
 │   ├── .env.example
 │   └── package.json
 │
-├── be-nestjs-didongviet/          # Backend (Express.js - Domain-Driven Design)
+├── be-express-didongviet/          # Backend (Express.js - Domain-Driven Design)
 │   ├── server.js                  # Entry point
 │   ├── scripts/seed.js            # Script tạo dữ liệu mẫu
 │   ├── src/
@@ -105,15 +105,15 @@ git clone https://github.com/huyhoang011004/Website_DidongViet.git
 cd Website_DidongViet
 ```
 
-### 2. Cài đặt & chạy Backend (`be-nestjs-didongviet`)
+### 2. Cài đặt & chạy Backend (`be-express-didongviet`)
 
 ```bash
-cd be-nestjs-didongviet
+cd be-express-didongviet
 npm install
 copy .env.example .env    # Trên Windows (Linux/Mac dùng: cp .env.example .env)
 ```
 
-Cấu hình các biến môi trường trong `be-nestjs-didongviet/.env`:
+Cấu hình các biến môi trường trong `be-express-didongviet/.env`:
 
 | Biến                        | Bắt buộc | Mô tả                            | Giá trị mẫu                            |
 | --------------------------- | -------- | -------------------------------- | -------------------------------------- |
@@ -164,7 +164,7 @@ Frontend sẽ chạy tại: **http://localhost:3000** (Trang quản trị: `http
 
 ## 🌱 Import dữ liệu mẫu (Seed Data)
 
-Chạy lệnh sau trong thư mục `be-nestjs-didongviet/` để tạo dữ liệu mẫu:
+Chạy lệnh sau trong thư mục `be-express-didongviet/` để tạo dữ liệu mẫu:
 
 ```bash
 npm run seed
@@ -230,7 +230,7 @@ Backend cung cấp RESTful API với prefix `/api/v1`, chia theo 6 Core Domains:
   - **Framework Preset:** `Next.js`
   - **URL:** [https://fe-nextjs-didongviet.vercel.app/](https://fe-nextjs-didongviet.vercel.app/)
 - **Backend (Render):**
-  - **Root Directory:** `be-nestjs-didongviet`
+  - **Root Directory:** `be-express-didongviet`
   - **Build Command:** `npm install`
   - **Start Command:** `npm start`
   - **URL:** [https://be-express-didongviet.onrender.com](https://be-express-didongviet.onrender.com)
