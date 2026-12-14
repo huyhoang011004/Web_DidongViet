@@ -9,7 +9,7 @@ description: Quy ước an toàn cốt lõi, chiến lược 2 luồng, DoD và 
 
 ## 1. Nguyên tắc cốt lõi & An toàn
 
-- **Đồng bộ Git khi chuyển máy / đổi tài khoản:** Khi nhận thấy có sự chuyển máy hoặc khác tài khoản Git/GitHub (ví dụ: chuyển giữa VPS dùng `root` và Windows dùng `huyhoang011004`, hoặc `git log -1 --format="%an"` khác với `git config user.name` hiện tại), **bắt buộc** chạy `git status` và `git fetch` trước khi đọc/sửa code. Nếu working tree sạch và nhánh hiện tại đang tụt sau remote (`behind`), **tự động `git pull`**; nếu có thay đổi chưa commit hoặc conflict thì **dừng lại báo user**, tuyệt đối không tự ý ghi đè.
+- **Đồng bộ Git trước khi push:** **Không** chạy `git status` / `git fetch` ở đầu mỗi phiên chat. Chỉ kiểm tra `git status` khi chuẩn bị hoặc có yêu cầu push; trước khi push, luôn chạy `git fetch` kiểm tra remote — nếu có code mới trên GitHub (`behind`), **luôn `git pull` về trước** (nếu conflict thì dừng báo user, tuyệt đối không force push) rồi mới push code mới lên.
 - **Dẫn chứng:** Mọi nhận định về code hiện có phải kèm `path:line`; chưa xác minh thì ghi vào Open Questions, không đoán.
 - **Nguồn sự thật:** Code là hiện trạng; Plan là ý định; các trụ cột tại `.agents/docs/` (`SRS_SDD.md`, `DATABASE_DICTIONARY.md`, `CODEBASE_ATLAS.md`, `CHANGELOG.md`, và `srs_sdd/` nếu monorepo) phản ánh kiến trúc sau thay đổi. Lệnh chạy, app paths, nhánh Git và rule guards cấu hình tại `.agents/project.json`.
 - **Chiến lược 2 luồng (Tiết kiệm Token & Build):**
